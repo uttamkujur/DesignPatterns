@@ -1,15 +1,17 @@
 ﻿// See https://aka.ms/new-console-template for more information
+using DesignPattern.AbstractFactoryPattern;
+using DesignPattern.AbstractFactoryPattern.Factory;
+using DesignPattern.ChainOfResponsibilityPattern;
 using DesignPattern.DecoratorPattern;
 using DesignPattern.DecoratorPattern.Decorator;
 using DesignPattern.FactoryPattern;
+using DesignPattern.NullObjectPattern;
 using DesignPattern.ObserverPattern.Observable;
 using DesignPattern.ObserverPattern.Observer;
 using DesignPattern.StrategyPattern;
 using DesignPattern.StrategyPattern.Strategy;
 
-Console.WriteLine("Hello, World!");
-
-
+Console.WriteLine("Design Patterns!!!\n");
 
 #region Strategy Design Pattern
 /**
@@ -44,54 +46,125 @@ Console.WriteLine("\n");**/
 
 #region  Observer Design Pattern
 
-// IStockObservable observable = new PhoneObservable();
-// Console.WriteLine("Observer Design Pattern Example\n");
+//IStockObservable observable = new PhoneObservable();
+//Console.WriteLine("Observer Design Pattern Example\n");
 
-// INotificationObserver mobileObserver = new MobileObsever("1234567890", observable);
+//INotificationObserver mobileObserver = new MobileObsever("1234567890", observable);
 
-// INotificationObserver mobileObserver_2 = new MobileObsever("987654321", observable);
+//INotificationObserver mobileObserver_2 = new MobileObsever("987654321", observable);
 
-// INotificationObserver emailObserver = new EmailObserver("abcd@gmail.com", observable);
+//INotificationObserver emailObserver = new EmailObserver("abcd@gmail.com", observable);
 
-// INotificationObserver emailObserver_2 = new EmailObserver("xyz@gmail.com", observable);
+//INotificationObserver emailObserver_2 = new EmailObserver("xyz@gmail.com", observable);
 
-// observable.RegisterObserver(mobileObserver);
-// observable.RegisterObserver(mobileObserver_2);  
+//observable.RegisterObserver(mobileObserver);
+//observable.RegisterObserver(mobileObserver_2);
+//observable.RegisterObserver(emailObserver);
+//observable.RegisterObserver(emailObserver_2);
 
-// observable.RegisterObserver(emailObserver);
-// observable.RegisterObserver(emailObserver_2);
-
-// observable.setStockCount(10);
+//observable.setStockCount(10);
 
 
 #endregion
 
 #region Decorator pattern
 
-// BasePizza farmHousewithExtraCheese = new ExtraCheeseDecorator(new FarmhousePizza());
-// Console.WriteLine($"Farmhouse Pizza with Extra Cheese cost: {farmHousewithExtraCheese.cost()}");
+BasePizza farmHousewithExtraCheese = new ExtraCheeseDecorator(new FarmhousePizza());
+Console.WriteLine($"Farmhouse Pizza with Extra Cheese cost: {farmHousewithExtraCheese.cost()}, Calories : {farmHousewithExtraCheese.calories()}\n");
+
+BasePizza farmHousewithExtraCheeseAndMushroom = new MushroomDecorator( new ExtraCheeseDecorator(new FarmhousePizza()));
+Console.WriteLine($"Farmhouse Pizza with Extra Cheese and Mushroom cost: {farmHousewithExtraCheeseAndMushroom.cost()}," +
+    $" Calories : {farmHousewithExtraCheeseAndMushroom.calories()}\n");
+
+BasePizza farmHousewithDoubleCheeseAndMushroom = new MushroomDecorator(new ExtraCheeseDecorator (new ExtraCheeseDecorator(new FarmhousePizza())));
+Console.WriteLine($"Farmhouse Pizza with Double Extra Cheese and Mushroom cost: {farmHousewithDoubleCheeseAndMushroom.cost()}, " +
+    $"Calories : {farmHousewithDoubleCheeseAndMushroom.calories()}");
+
 
 #endregion
 
 #region Factory Pattern
 
-ShapeFactory shapeFactory = new ShapeFactory();
-IShape shape = shapeFactory.GetShapeObject("Rectangle");
-shape.Draw();        
+//ShapeFactory shapeFactory = new ShapeFactory();
 
-shape = shapeFactory.GetShapeObject("Circle");
-shape.Draw();
+//IShape shape = shapeFactory.GetShapeObject("Rectangle");
+//shape.Draw();
 
-IShape shaper = shapeFactory.GetShapeObject(string.Empty); 
-try
-{
-    shaper.Draw();
-} 
-catch (Exception ex)
-{
-    Console.WriteLine("Error: " + ex.Message);
-}
+//shape = shapeFactory.GetShapeObject("Circle");
+//shape.Draw();
 
-Console.WriteLine("abcdef");
+//IShape shaper = shapeFactory.GetShapeObject(string.Empty);
+//try
+//{
+//    shaper.Draw();
+//}
+//catch (Exception ex)
+//{
+//    Console.WriteLine("Error: " + ex.Message);
+//}
+
+#endregion
+
+#region Abstract Factory Pattern
+//// Create a Lenovo factory
+//IDeviceFactory lenovoFactory = new LenovoFactory();
+//IDevice lenovoMobile = lenovoFactory.CreateMobile();
+//IDevice lenovoLaptop = lenovoFactory.CreateLaptop();
+//IDevice lenovoDesktop = lenovoFactory.CreateDesktop();
+
+//lenovoMobile.GetDetails();
+//lenovoLaptop.GetDetails();
+//lenovoDesktop.GetDetails();
+
+//// Create an HP factory
+//IDeviceFactory hpFactory = new HPFactory();
+//IDevice hpMobile = hpFactory.CreateMobile();
+//IDevice hpLaptop = hpFactory.CreateLaptop();
+//IDevice hpDesktop = hpFactory.CreateDesktop();
+
+//hpMobile.GetDetails();
+//hpLaptop.GetDetails();
+//hpDesktop.GetDetails();
+
+//// Create an IBM factory
+//IDeviceFactory ibmFactory = new IBMFactory();
+//IDevice ibmMobile = ibmFactory.CreateMobile();
+//IDevice ibmLaptop = ibmFactory.CreateLaptop();
+//IDevice ibmDesktop = ibmFactory.CreateDesktop();
+
+//ibmMobile.GetDetails();
+//ibmLaptop.GetDetails();
+//ibmDesktop.GetDetails();
+
+#endregion
+
+#region Chain Of Responsibility Pattern
+
+//Logger infoLogger = new InfoLogger();
+//Logger debugLogger = new DebugLogger();
+//Logger errorLogger = new ErrorLogger();
+
+//infoLogger.SetNext(debugLogger);
+//debugLogger.SetNext(errorLogger);
+
+//// Send messages
+//infoLogger.Log(LogLevel.Error, "Unable to connect to database.");
+//infoLogger.Log(LogLevel.Debug, "Fetching user data...");
+//infoLogger.Log(LogLevel.Info, "Application started.");
+
+#endregion
+
+#region Null Object Pattern
+
+//VehicleFactory vehicleFactory = new VehicleFactory();   
+
+//IVehicle vehicleCar = vehicleFactory.GetVehicleObject("Car");
+//Console.WriteLine($"Vehicle Type: {vehicleCar.GetType().Name}, Seating Capacity: {vehicleCar.getSeatingCapacity()}, Tank Capacity: {vehicleCar.getTankCapacity()} \n");
+
+//IVehicle vehicleBike = vehicleFactory.GetVehicleObject("Bike");
+//Console.WriteLine($"Vehicle Type:  {vehicleBike.GetType().Name}, Seating Capacity: {vehicleBike.getSeatingCapacity()}, Tank Capacity: {vehicleBike.getTankCapacity()} \n");
+
+//IVehicle vehicleTruck = vehicleFactory.GetVehicleObject("Truck");
+//Console.WriteLine($"Vehicle Type:  {vehicleTruck.GetType().Name}, Seating Capacity: {vehicleTruck.getSeatingCapacity()}, Tank Capacity: {vehicleTruck.getTankCapacity()}\n");
 
 #endregion

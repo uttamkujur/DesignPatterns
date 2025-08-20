@@ -15,4 +15,9 @@ public class MushroomDecorator : ToppingsDecorator
     {
         return _basePizza.cost() + 40; // Adding cost of mushrooms
     }
+
+    public override int calories()
+    {
+        return _basePizza.calories() + 85;
+    }
 }

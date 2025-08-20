@@ -6,7 +6,12 @@ public class FarmhousePizza : BasePizza
 {
     public override int cost()
     {
-        return 200; // Cost of Farmhouse Pizza
+        return 200;
+    }
+
+    public override int calories()
+    {
+        return 453;
     }
 }       
 

@@ -6,7 +6,13 @@ public class VegDelightPizza : BasePizza
 {
     public override int cost()
     {
-        return 250; // Cost of Veg Delight Pizza
+        return 250; 
+    }
+
+    public override int calories()
+    {
+        return 532; 
     }
 }
+
 
