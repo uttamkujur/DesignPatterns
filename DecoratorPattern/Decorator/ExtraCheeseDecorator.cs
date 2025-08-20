@@ -13,6 +13,11 @@ public class ExtraCheeseDecorator : ToppingsDecorator
 
     public override int cost()
     {
-        return _basePizza.cost() + 50; // Adding cost of extra cheese
+        return _basePizza.cost() + 50; 
+    }
+
+    public override int calories()
+    {
+        return _basePizza.calories() + 112; 
     }
 }
