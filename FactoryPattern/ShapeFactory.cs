@@ -16,7 +16,7 @@ namespace DesignPattern.FactoryPattern
             {
                 return new Rectangle();
             }
-            return null;
+            return new NullShape();
         }
     }
 }

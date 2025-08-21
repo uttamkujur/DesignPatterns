@@ -64,22 +64,20 @@ Console.WriteLine("\n");**/
 
 //observable.setStockCount(10);
 
-
 #endregion
 
 #region Decorator pattern
 
-BasePizza farmHousewithExtraCheese = new ExtraCheeseDecorator(new FarmhousePizza());
-Console.WriteLine($"Farmhouse Pizza with Extra Cheese cost: {farmHousewithExtraCheese.cost()}, Calories : {farmHousewithExtraCheese.calories()}\n");
+// BasePizza farmHousewithExtraCheese = new ExtraCheeseDecorator(new FarmhousePizza());
+// Console.WriteLine($"Farmhouse Pizza with Extra Cheese cost: {farmHousewithExtraCheese.cost()}, Calories : {farmHousewithExtraCheese.calories()}\n");
 
-BasePizza farmHousewithExtraCheeseAndMushroom = new MushroomDecorator( new ExtraCheeseDecorator(new FarmhousePizza()));
-Console.WriteLine($"Farmhouse Pizza with Extra Cheese and Mushroom cost: {farmHousewithExtraCheeseAndMushroom.cost()}," +
-    $" Calories : {farmHousewithExtraCheeseAndMushroom.calories()}\n");
+// BasePizza farmHousewithExtraCheeseAndMushroom = new MushroomDecorator( new ExtraCheeseDecorator(new FarmhousePizza()));
+// Console.WriteLine($"Farmhouse Pizza with Extra Cheese and Mushroom cost: {farmHousewithExtraCheeseAndMushroom.cost()}," +
+//     $" Calories : {farmHousewithExtraCheeseAndMushroom.calories()}\n");
 
-BasePizza farmHousewithDoubleCheeseAndMushroom = new MushroomDecorator(new ExtraCheeseDecorator (new ExtraCheeseDecorator(new FarmhousePizza())));
-Console.WriteLine($"Farmhouse Pizza with Double Extra Cheese and Mushroom cost: {farmHousewithDoubleCheeseAndMushroom.cost()}, " +
-    $"Calories : {farmHousewithDoubleCheeseAndMushroom.calories()}");
-
+// BasePizza farmHousewithDoubleCheeseAndMushroom = new MushroomDecorator(new ExtraCheeseDecorator (new ExtraCheeseDecorator(new FarmhousePizza())));
+// Console.WriteLine($"Farmhouse Pizza with Double Extra Cheese and Mushroom cost: {farmHousewithDoubleCheeseAndMushroom.cost()}, " +
+//     $"Calories : {farmHousewithDoubleCheeseAndMushroom.calories()}");
 
 #endregion
 
@@ -166,5 +164,35 @@ Console.WriteLine($"Farmhouse Pizza with Double Extra Cheese and Mushroom cost: 
 
 //IVehicle vehicleTruck = vehicleFactory.GetVehicleObject("Truck");
 //Console.WriteLine($"Vehicle Type:  {vehicleTruck.GetType().Name}, Seating Capacity: {vehicleTruck.getSeatingCapacity()}, Tank Capacity: {vehicleTruck.getTankCapacity()}\n");
+
+#endregion
+
+#region Builder design pattern
+
+IHouseBuilder builder = new HouseBuilder();
+
+HouseDirector director = new HouseDirector(new HouseBuilder());
+
+ House luxuryHouse = director.BuildLuxuryHouse();
+ Console.WriteLine("Luxury House: " + luxuryHouse);
+
+House customHouse = builder
+    .SetFloors(3)
+    .BuildGarage(true)
+    .BuildGarden(false)
+    .BuildPool(true)
+    .Build();
+
+Console.WriteLine("Custom House: " + customHouse);
+
+// Using the director
+
+House simpleHouse = director.BuildSimpleHouse();
+Console.WriteLine("Simple House: " + simpleHouse);
+    
+
+
+
+
 
 #endregion
